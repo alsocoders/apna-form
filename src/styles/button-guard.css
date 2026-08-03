@@ -1,0 +1,172 @@
+/**
+ * Guards Apna component buttons from generic app rules like:
+ *   button[type="button"] { padding; background; border; }
+ * which beat single-class selectors (e.g. `.apna-editor-toolbar-btn`).
+ * Import `@alsocoder/apna-form/styles.css` after global CSS.
+ */
+
+button.apna-editor-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--apna-editor-muted-fg, #737373);
+  cursor: pointer;
+}
+
+button.apna-editor-toolbar-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--apna-editor-foreground, #171717);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button.apna-editor-view-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--apna-editor-muted-fg, #737373);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+button.apna-editor-table-btn,
+button.apna-editor-symbol-btn,
+button.apna-editor-char-btn {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--apna-editor-border, #e5e7eb);
+  border-radius: 0.375rem;
+  background: var(--apna-editor-background, #fff);
+  color: var(--apna-editor-foreground, #171717);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+button.apna-select-clear,
+button.apna-select-badge-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--apna-select-muted, #737373);
+  cursor: pointer;
+}
+
+button.apna-select-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--apna-select-font-size, 0.875rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+button.apna-date-picker-preset {
+  border: 1px solid var(--apna-date-picker-trigger-border, #e5e7eb);
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0.1875rem 0.5rem;
+  color: var(--apna-date-picker-popover-text, #171717);
+  font-family: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+button.apna-date-picker-presets-dropdown-trigger,
+button.apna-date-picker-presets-dropdown-item {
+  border: 0;
+  background: transparent;
+  padding: 0.375rem 0.5rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+button.apna-date-picker-calendar-day-button {
+  width: var(--apna-date-picker-cell-size, 2.25rem);
+  height: var(--apna-date-picker-cell-size, 2.25rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--apna-date-picker-radius, 0.5rem);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.apna-form-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.apna-form-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  height: 2.375rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button.apna-form-step-btn--secondary {
+  border-color: var(--border, #e5e7eb);
+  background: var(--background, #fff);
+  color: var(--foreground, #171717);
+}
+
+button.apna-form-step-btn--primary {
+  border-color: var(--primary, #2563eb);
+  background: var(--primary, #2563eb);
+  color: var(--primary-foreground, #fff);
+}
+
+button.apna-form-field-array-remove,
+button.apna-form-field-array-add {
+  font-family: inherit;
+  cursor: pointer;
+}

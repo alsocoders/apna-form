@@ -1,0 +1,115 @@
+{
+  "name": "@alsocoder/apna-form",
+  "version": "0.1.0",
+  "description": "React form layer with React Hook Form, Zod validation, and connected Apna field components.",
+  "license": "MIT",
+  "author": "Also Coder (https://alsocoder.com)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build:deps": "npm run build --prefix ../ApnaInput && npm run build --prefix ../ApnaSelect && npm run build --prefix ../ApnaDatePicker && npm run build --prefix ../ApnaEditor",
+    "build:local": "npm run build:deps && npm run build",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "dev:playground": "npm run dev --prefix playground",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "react-component",
+    "form",
+    "react-hook-form",
+    "zod",
+    "validation",
+    "multi-step-form",
+    "field-array",
+    "form-builder",
+    "apna-form",
+    "alsocoder"
+  ],
+  "browserslist": [
+    "Chrome >= 90",
+    "Firefox >= 90",
+    "Safari >= 14",
+    "Edge >= 90",
+    "iOS >= 14",
+    "Samsung >= 15",
+    "not dead"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsocoders/apna-form.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alsocoders/apna-form/issues"
+  },
+  "homepage": "https://github.com/alsocoders/apna-form#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-hook-form": ">=7.50.0"
+  },
+  "peerDependenciesMeta": {
+    "@alsocoder/apna-media-library": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    },
+    "@hookform/resolvers": {
+      "optional": true
+    },
+    "yup": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@alsocoder/apna-date-picker": "^0.1.2",
+    "@alsocoder/apna-editor": "^0.1.2",
+    "@alsocoder/apna-input": "^0.1.1",
+    "@alsocoder/apna-select": "^0.2.3",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.62.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "yup": "^1.7.0",
+    "zod": "^4.1.5"
+  },
+  "optionalDependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "yup": "^1.7.0",
+    "zod": "^4.1.5"
+  }
+}
