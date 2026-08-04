@@ -17,12 +17,16 @@ export type ApnaFormEditorProps<T extends FieldValues = FieldValues> =
 export function ApnaFormEditor<T extends FieldValues = FieldValues>({
   name,
   showWhen,
+  minHeight = "240px",
+  maxHeight = "360px",
   ...props
 }: ApnaFormEditorProps<T>) {
   return (
     <ApnaFormConnectedField
       name={name}
       showWhen={showWhen}
+      minHeight={minHeight}
+      maxHeight={maxHeight}
       render={(fieldProps, { field, fieldState }) => (
         <ApnaEditor
           {...(fieldProps as ApnaEditorProps)}

@@ -12,6 +12,8 @@ export default function ApnaFormBuilderEditorField<T extends FieldValues>({
     name: field.name,
     label: field.label,
     showWhen: field.showWhen,
+    minHeight: "240px",
+    maxHeight: "360px",
     ...(field.props ?? {}),
   }
 

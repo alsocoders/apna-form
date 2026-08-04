@@ -1,8 +1,9 @@
 import type { ApnaFormFieldType } from "./apna-form-builder.types"
 
 const SKELETON_HEIGHT: Partial<Record<ApnaFormFieldType, string>> = {
-  editor: "280px",
+  editor: "360px",
   media: "120px",
+  upload: "120px",
 }
 
 export function ApnaFormBuilderFieldSkeleton({

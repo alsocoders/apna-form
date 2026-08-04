@@ -31,6 +31,7 @@ function readDependencyCss(pkg: string): string {
     "@alsocoder/apna-select": "apna-select.css",
     "@alsocoder/apna-date-picker": "apna-date-picker.css",
     "@alsocoder/apna-editor": "apna-editor.css",
+    "@alsocoder/apna-upload": "apna-upload.css",
   }
 
   const srcFile = srcCssByPackage[pkg]
@@ -58,6 +59,8 @@ function bundleStylesCss() {
     readDependencyCss("@alsocoder/apna-date-picker"),
     "/* @alsocoder/apna-editor */",
     readDependencyCss("@alsocoder/apna-editor"),
+    "/* @alsocoder/apna-upload */",
+    readDependencyCss("@alsocoder/apna-upload"),
     "/* @alsocoder/apna-form */",
     readFileSync("src/styles/form.css", "utf8"),
     "/* @alsocoder/apna-form button guard */",

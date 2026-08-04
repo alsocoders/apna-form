@@ -5,14 +5,14 @@ React form layer built on React Hook Form with optional Zod validation and conne
 ## Features
 
 - `ApnaForm` with Zod schema validation
-- Connected fields: Input, Textarea, OTP, Select, DatePicker, DateRange, DateTime, Editor
+- Connected fields: Input, Textarea, OTP, Select, DatePicker, DateRange, DateTime, Editor, Upload, Media (optional)
 - Field arrays (`ApnaFormFieldArray`)
 - Conditional fields (`ApnaFormWatch`, `showWhen`)
 - Multi-step forms (`ApnaFormSteps`)
 - Auto-save drafts (`enableAutoSave` + `onAutoSave`)
 - Dirty state (`ApnaFormStatus`, `useApnaForm`)
 - Async validation (Zod `.refine()`)
-- JSON form builder (`ApnaFormBuilder`)
+- JSON form builder (`ApnaFormBuilder`) with smart responsive grid
 - Native HTML `<form>` submit support
 - React Hook Form compatible (`useApnaForm`, `ApnaFormField`)
 
@@ -24,15 +24,47 @@ npm install @alsocoder/apna-form react-hook-form zod @hookform/resolvers
 
 Peer dependencies: `react`, `react-dom`, `react-hook-form`.
 
+`@alsocoder/apna-form` bundles these as dependencies — you do **not** install them separately:
+
+- `@alsocoder/apna-input`
+- `@alsocoder/apna-select`
+- `@alsocoder/apna-date-picker`
+- `@alsocoder/apna-editor`
+- `@alsocoder/apna-upload`
+
+### Optional: media picker
+
+For `ApnaFormMediaPicker` or builder `type: "media"`:
+
+```bash
+npm install @alsocoder/apna-media-library
+```
+
 ## Setup
 
 ```tsx
 import "@alsocoder/apna-form/styles.css"
 ```
 
-This bundles Apna Input, Select, DatePicker, Editor, and form layout styles.
+This bundles Apna Input, Select, DatePicker, Editor, Upload, and form layout styles.
 
-**Important:** Import this **after** your global CSS. Avoid generic rules like `button[type="button"] { padding; background; }` — they override Select/Editor/DatePicker icon buttons (higher specificity than single-class component rules). The bundle includes a button guard layer for common Apna UI buttons.
+**Important:** Import this **after** your global CSS. Avoid generic rules like `button[type="button"] { padding; background; }` — they override Select/Editor/DatePicker icon buttons. The bundle includes a button guard layer for common Apna UI buttons.
+
+### With media picker
+
+```tsx
+import "@alsocoder/apna-form/styles.css"
+import "@alsocoder/apna-media-library/styles.css"
+import { ApnaMediaProvider } from "@alsocoder/apna-media-library"
+
+export function App() {
+  return (
+    <ApnaMediaProvider adapter={yourAdapter}>
+      <YourForm />
+    </ApnaMediaProvider>
+  )
+}
+```
 
 ## Basic usage
 
@@ -146,8 +178,21 @@ Or declarative:
 |------|---------|
 | `columns` | Default fields per row per breakpoint (`span = 12 / columns`) |
 | `field.colSpan` | Per-field override (1–12 columns) |
+| `field.showWhen` | Conditionally show/hide fields; hidden fields are removed from the grid (no empty cells) |
 | `type: "editor"` | Always full width (12 columns) on every breakpoint |
-| `type: "media"` | Lazy-loaded media picker (optional `@alsocoder/apna-media-library` peer) |
+| `type: "upload"` | File upload — tall field group (full width like textarea); pass `upload` on `ApnaForm` / `ApnaFormBuilder` (or per-field `props.upload`) |
+| `type: "media"` | Lazy-loaded media picker — same grid behavior as input/select (optional peer) |
+| `type: "textarea"` | Tall field group — only pairs with other tall fields (e.g. upload), otherwise full width |
+
+### Smart layout
+
+The builder groups fields by layout type:
+
+- **compact** — input, select, date, dateRange, datetime, otp, media
+- **tall** — textarea, upload
+- **full** — editor
+
+Within each group, fields auto-size per row: 3 → one-third each, 2 → half each, 1 → full width. Mixed types (e.g. input + textarea) never share a row.
 
 Breakpoints: `default` (mobile), `sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px.
 
@@ -157,6 +202,13 @@ const config = [
   { type: "select", name: "role", label: "Role", colSpan: { md: 4 }, props: { options: roles } },
   { type: "date", name: "startDate", label: "Start date" },
   { type: "editor", name: "description", label: "Description" },
+  {
+    type: "input",
+    name: "pincode",
+    label: "PIN code",
+    showWhen: (values) => values.country === "IN",
+    props: { format: "digits", maxLength: 6 },
+  },
 ] as const
 
 <ApnaFormBuilder
@@ -167,13 +219,73 @@ const config = [
 />
 ```
 
-Editor and media field types are **lazy-loaded** in the builder — their JS chunks load only when used in `config`.
+Editor, upload, and media field types are **lazy-loaded** in the builder — their JS chunks load only when used in `config`.
+
+### File upload (built-in)
+
+Pass an `upload` function on `ApnaForm` or `ApnaFormBuilder`. Upload fields inherit it unless overridden in field `props`:
+
+```tsx
+import type { ApnaUploadFn } from "@alsocoder/apna-upload"
+
+const uploadFile: ApnaUploadFn = async (file, { signal, onProgress }) => {
+  onProgress(50)
+  const res = await fetch("/api/upload", { method: "POST", body: formData, signal })
+  onProgress(100)
+  return res.json() // e.g. { file: { path: "/uploads/..." } }
+}
+
+<ApnaFormBuilder
+  upload={uploadFile}
+  transformUploadResult={(result) => result.file.path}
+  defaultUploadProps={{
+    accept: "image/*",
+    maxSize: 5 * 1024 * 1024,
+    resultMode: "url",
+    beforeUpload: async (file) => {
+      // compress, crop, watermark, etc.
+      return file
+    },
+  }}
+  config={[
+    { type: "upload", name: "resume", label: "Resume", props: { accept: ".pdf" } },
+    { type: "upload", name: "avatar", label: "Avatar", props: { upload: otherHandler } },
+  ]}
+  schema={schema}
+  onSubmit={save}
+/>
+```
+
+```tsx
+<ApnaFormUpload name="resume" label="Resume" accept=".pdf" />
+```
+
+**Value shape** depends on `resultMode`:
+
+| `resultMode` | Single field | Multiple field |
+|--------------|--------------|----------------|
+| `"url"` (default) | `string` | `string[]` |
+| `"file"` | `File` | `File[]` |
+
+Match your Zod schema to the chosen `resultMode`.
 
 ### Media picker (optional)
 
-Install `@alsocoder/apna-media-library`, wrap your app with `ApnaMediaProvider`, then use `{ type: "media", name: "cover", label: "Cover" }`.
+```bash
+npm install @alsocoder/apna-media-library
+```
 
-For editor image insertion via media library, pass `imageUpload.pick` in field `props`.
+Wrap your app with `ApnaMediaProvider`, import media styles, then use in builder or as a connected field:
+
+```tsx
+{ type: "media", name: "cover", label: "Cover", props: { folder: "blog/covers" } }
+```
+
+```tsx
+<ApnaFormMediaPicker name="avatar" label="Avatar" folder="misc" />
+```
+
+For editor image insertion via media library, pass `imageUpload.pick` in editor `props`.
 
 ## Advanced: custom field
 
@@ -204,11 +316,8 @@ const resolver = await createYupResolver(yupSchema)
 
 ```bash
 npm install
-npm run build:local
-cd playground && npm install && npm run dev
+npm run build
 ```
-
-Playground runs at `http://localhost:5179`.
 
 ## License
 

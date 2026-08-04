@@ -15,6 +15,7 @@ import {
 } from "../styles/default-class-names"
 import { cn } from "../utils/cn"
 import { ApnaFormAutoSave } from "../features/apna-form-auto-save"
+import { ApnaFormUploadProvider } from "../features/apna-form-upload-context"
 import type {
   ApnaFormProps,
   UseApnaFormReturn,
@@ -61,6 +62,9 @@ export function ApnaForm<T extends FieldValues>({
   onAutoSave,
   shouldUnregister,
   resetOnSubmit = false,
+  upload,
+  transformUploadResult,
+  defaultUploadProps,
   ...formProps
 }: ApnaFormProps<T>) {
   const mergedClassNames = React.useMemo(
@@ -99,23 +103,29 @@ export function ApnaForm<T extends FieldValues>({
 
   return (
     <FormProvider {...methods}>
-      <form
-        id={id}
-        method={method}
-        action={action}
-        noValidate
-        className={cn(mergedClassNames.form, className)}
-        onSubmit={handleSubmit}
-        {...formProps}
+      <ApnaFormUploadProvider
+        upload={upload}
+        transformUploadResult={transformUploadResult}
+        defaultUploadProps={defaultUploadProps}
       >
-        {enableAutoSave && onAutoSave ? (
-          <ApnaFormAutoSave
-            debounceMs={autoSaveDebounceMs}
-            onAutoSave={onAutoSave}
-          />
-        ) : null}
-        {children}
-      </form>
+        <form
+          id={id}
+          method={method}
+          action={action}
+          noValidate
+          className={cn(mergedClassNames.form, className)}
+          onSubmit={handleSubmit}
+          {...formProps}
+        >
+          {enableAutoSave && onAutoSave ? (
+            <ApnaFormAutoSave
+              debounceMs={autoSaveDebounceMs}
+              onAutoSave={onAutoSave}
+            />
+          ) : null}
+          {children}
+        </form>
+      </ApnaFormUploadProvider>
     </FormProvider>
   )
 }

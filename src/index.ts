@@ -21,6 +21,7 @@ export type {
   ApnaFormAutoSaveHandler,
   UseApnaFormReturn,
 } from "./core/types"
+export type { ApnaFormDefaultUploadProps } from "./features/apna-form-upload-context"
 
 export { ApnaFormInput } from "./fields/apna-form-input"
 export { ApnaFormTextarea } from "./fields/apna-form-textarea"
@@ -30,6 +31,8 @@ export { ApnaFormDatePicker } from "./fields/apna-form-date-picker"
 export { ApnaFormDateRangePicker } from "./fields/apna-form-date-range-picker"
 export { ApnaFormDateTimePicker } from "./fields/apna-form-date-time-picker"
 export { ApnaFormEditor } from "./fields/apna-form-editor"
+export { ApnaFormUpload } from "./fields/apna-form-upload"
+export type { ApnaFormUploadProps } from "./fields/apna-form-upload"
 export { ApnaFormMediaPicker } from "./fields/apna-form-media-picker"
 export type { ApnaFormMediaPickerProps } from "./fields/apna-form-media-picker"
 
@@ -56,6 +59,8 @@ export {
   type ApnaFormColumns,
   type ApnaFormResponsiveValue,
   resolveFieldColSpan,
+  resolveBuilderFieldColSpan,
+  resolveBuilderGridColSpans,
 } from "./features/apna-form-builder"
 
 export { createZodResolver, zodResolver } from "./resolvers/zod"

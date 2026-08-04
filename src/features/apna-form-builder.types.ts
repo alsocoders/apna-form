@@ -26,6 +26,7 @@ export type ApnaFormFieldType =
   | "dateRange"
   | "datetime"
   | "editor"
+  | "upload"
   | "otp"
   | "media"
 

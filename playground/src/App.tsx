@@ -15,9 +15,9 @@ import {
   ApnaFormSteps,
   ApnaFormTextarea,
   ApnaFormWatch,
-  type ApnaFormFieldConfig,
 } from "@alsocoder/apna-form"
 import "@alsocoder/apna-form/styles.css"
+import { builderExamples, type BuilderExample } from "./builder-configs"
 
 const countries = [
   { value: "IN", label: "India" },
@@ -47,42 +47,6 @@ const phonesSchema = z.object({
     .array(z.object({ number: z.string().min(10, "Enter 10 digits") }))
     .min(1),
 })
-
-const builderSchema = z.object({
-  title: z.string().min(2, "Title is required"),
-  role: z.string().min(1, "Select a role"),
-  startDate: z.string().min(1, "Select start date"),
-  description: z.string().optional(),
-})
-
-const builderConfig: ApnaFormFieldConfig[] = [
-  {
-    type: "input",
-    name: "title",
-    label: "Title",
-    colSpan: { default: 12, md: 8 },
-    props: { required: true },
-  },
-  {
-    type: "select",
-    name: "role",
-    label: "Role",
-    colSpan: { default: 12, md: 4 },
-    props: { options: countries, placeholder: "Select role", required: true },
-  },
-  {
-    type: "date",
-    name: "startDate",
-    label: "Start date",
-    props: { required: true },
-  },
-  {
-    type: "editor",
-    name: "description",
-    label: "Description",
-    props: { minHeight: "160px" },
-  },
-]
 
 function ResultPanel({ children }: { children: string }) {
   return (
@@ -143,7 +107,7 @@ function RegistrationDemo() {
           required
         />
         <ApnaFormDatePicker name="dob" label="Date of birth" required />
-        <ApnaFormEditor name="bio" label="About" minHeight="180px" />
+        <ApnaFormEditor name="bio" label="About" />
         <div className="apna-playground-form-actions">
           <button
             type="submit"
@@ -385,20 +349,28 @@ function AutoSaveDemo() {
   )
 }
 
-function BuilderDemo() {
+function BuilderExampleDemo({ example }: { example: BuilderExample }) {
   const [result, setResult] = useState("")
   const [errorSummary, setErrorSummary] = useState("")
 
   return (
     <Section
-      title="Form builder"
-      description="12-column responsive grid. Use columns for default fields-per-row and colSpan per field. Editor is always full width."
+      title={`Form builder · ${example.title}`}
+      description={example.description}
     >
+      <p className="apna-playground-builder-meta">
+        Config: <code>{example.id}</code> · columns{" "}
+        <code>{JSON.stringify(example.columns)}</code> ·{" "}
+        {example.config.length} fields
+      </p>
       <ApnaFormBuilder
-        columns={{ default: 1, md: 2, lg: 3 }}
-        config={builderConfig}
-        schema={builderSchema}
-        defaultValues={{ title: "", role: "", startDate: "", description: "" }}
+        columns={example.columns}
+        config={example.config}
+        schema={example.schema}
+        defaultValues={example.defaultValues}
+        upload={example.upload}
+        transformUploadResult={example.transformUploadResult}
+        defaultUploadProps={example.defaultUploadProps}
         onSubmit={(values) => {
           setErrorSummary("")
           setResult(JSON.stringify(values, null, 2))
@@ -413,13 +385,23 @@ function BuilderDemo() {
             type="submit"
             className="apna-playground-btn apna-playground-btn--primary"
           >
-            Create entry
+            Submit
           </button>
         </div>
       </ApnaFormBuilder>
       {errorSummary ? <ErrorPanel>{errorSummary}</ErrorPanel> : null}
       {result ? <ResultPanel>{result}</ResultPanel> : null}
     </Section>
+  )
+}
+
+function BuilderDemos() {
+  return (
+    <>
+      {builderExamples.map((example) => (
+        <BuilderExampleDemo key={example.id} example={example} />
+      ))}
+    </>
   )
 }
 
@@ -490,7 +472,7 @@ export default function App() {
         <MultiStepDemo />
         <FieldArrayDemo />
         <AutoSaveDemo />
-        <BuilderDemo />
+        <BuilderDemos />
         <AsyncValidationDemo />
       </main>
     </div>

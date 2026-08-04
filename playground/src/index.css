@@ -180,3 +180,17 @@ body {
   gap: 0.5rem;
   padding-top: 0.25rem;
 }
+
+.apna-playground-builder-meta {
+  margin: -0.25rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.apna-playground-builder-meta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+}

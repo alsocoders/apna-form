@@ -46,7 +46,35 @@ button.apna-editor-view-toggle-btn {
   background: transparent;
   color: var(--apna-editor-muted-fg, #737373);
   font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
+}
+
+/* Higher specificity than the rule above — global button resets were hiding active mode */
+button.apna-editor-view-toggle-btn.apna-editor-view-toggle-btn--active {
+  background: var(--apna-editor-muted, #f1f5f9);
+  color: var(--apna-editor-foreground, #0f172a);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--apna-editor-border, #e2e8f0) 70%, transparent);
+}
+
+button.apna-editor-toolbar-btn.apna-editor-toolbar-btn--active {
+  background: color-mix(
+    in srgb,
+    var(--apna-editor-primary, #2563eb) 12%,
+    transparent
+  );
+  color: var(--apna-editor-primary, #2563eb);
+}
+
+button.apna-editor-toolbar-text-btn.apna-editor-toolbar-text-btn--active {
+  background: color-mix(
+    in srgb,
+    var(--apna-editor-primary, #2563eb) 12%,
+    transparent
+  );
+  color: var(--apna-editor-primary, #2563eb);
 }
 
 button.apna-editor-table-btn,
@@ -168,5 +196,19 @@ button.apna-form-step-btn--primary {
 button.apna-form-field-array-remove,
 button.apna-form-field-array-add {
   font-family: inherit;
+  cursor: pointer;
+}
+
+button.apna-upload-item-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--apna-upload-primary, #2563eb);
+  font: inherit;
+  font-size: 0.75rem;
   cursor: pointer;
 }

@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@alsocoder/apna-form": "file:..",
+    "@alsocoder/apna-media-library": "^0.2.0",
     "@hookform/resolvers": "^5.2.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

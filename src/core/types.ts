@@ -1,3 +1,5 @@
+import type { ApnaFormDefaultUploadProps } from "../features/apna-form-upload-context"
+import type { ApnaUploadFn, ApnaUploadTransformResult } from "@alsocoder/apna-upload"
 import type * as React from "react"
 import type {
   ControllerProps,
@@ -47,6 +49,12 @@ export type ApnaFormProps<T extends FieldValues> = {
   shouldUnregister?: boolean
   /** Reset dirty state after successful submit (values become new baseline) */
   resetOnSubmit?: boolean
+  /** Default upload handler for ApnaFormUpload / builder `type: "upload"` fields */
+  upload?: ApnaUploadFn
+  /** Map upload API response to field value (form-level default for upload fields) */
+  transformUploadResult?: ApnaUploadTransformResult
+  /** Default props merged into upload fields (field props override) */
+  defaultUploadProps?: ApnaFormDefaultUploadProps
 } & Omit<
   React.FormHTMLAttributes<HTMLFormElement>,
   "onSubmit" | "onError" | "children" | "className" | "defaultValue" | "autoSave"

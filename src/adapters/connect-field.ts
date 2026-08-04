@@ -79,13 +79,17 @@ export function mapEditorFieldProps(
   fieldState: ControllerFieldState
 ) {
   const errors = mapApnaFieldError(fieldState)
+  const storedValue = (field.value ?? "") as string
+  // TipTap empty doc is "<p></p>" but forms store "". Without this, HTML mode
+  // syncs from value="" and wipes the draft right after toggling.
+  const editorValue = storedValue || "<p></p>"
 
   return {
     name: field.name,
-    value: normalizeEditorHtml((field.value ?? "") as string),
+    value: editorValue,
     onChange: (html: string) => {
       const normalized = normalizeEditorHtml(html)
-      const current = normalizeEditorHtml((field.value ?? "") as string)
+      const current = normalizeEditorHtml(storedValue)
       if (normalized === current) {
         return
       }
