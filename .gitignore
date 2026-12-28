@@ -7,3 +7,7 @@ dist/
 playground/node_modules/
 playground/dist/
 *.tsbuildinfo
+
+# Added by local GitHub backup
+*.zip
+gdrive_token.json

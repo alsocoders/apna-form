@@ -24,6 +24,11 @@ export type {
 export type { ApnaFormDefaultUploadProps } from "./features/apna-form-upload-context"
 
 export { ApnaFormInput } from "./fields/apna-form-input"
+export {
+  ApnaFormUnitInput,
+  type ApnaFormUnitInputProps,
+  type ApnaFormUnitOption,
+} from "./fields/apna-form-unit-input"
 export { ApnaFormTextarea } from "./fields/apna-form-textarea"
 export { ApnaFormOtpInput } from "./fields/apna-form-otp-input"
 export { ApnaFormSelect } from "./fields/apna-form-select"

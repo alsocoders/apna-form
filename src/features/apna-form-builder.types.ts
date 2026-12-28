@@ -20,6 +20,7 @@ export const APNA_FORM_BREAKPOINTS = [
 
 export type ApnaFormFieldType =
   | "input"
+  | "unit"
   | "textarea"
   | "select"
   | "date"
@@ -35,7 +36,13 @@ export type ApnaFormFieldConfig<T extends FieldValues = FieldValues> = {
   name: FieldPath<T>
   label?: string
   description?: string
+  placeholder?: string | ((values: T) => string)
+  options?: unknown[] | ((values: T) => unknown[])
+  defaultValue?: unknown
   showWhen?: (values: T) => boolean
+  resetWhen?: (values: T, prevValues: T) => boolean
+  dependsOn?: FieldPath<T> | FieldPath<T>[]
+  onDependencyChange?: (values: T, prevValues: T) => void
   colSpan?: ApnaFormColSpan
-  props?: Record<string, unknown>
+  props?: Record<string, unknown> | ((values: T) => Record<string, unknown>)
 }

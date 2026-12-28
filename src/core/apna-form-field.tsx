@@ -79,7 +79,9 @@ export function ApnaFormLabel({
   return (
     <label htmlFor={htmlFor} className={cn(mergedClassNames.label, className)}>
       {children}
-      {required ? " *" : null}
+      {required ? (
+        <span className="apna-form-label__required text-red-500 font-bold ml-0.5"> *</span>
+      ) : null}
     </label>
   )
 }

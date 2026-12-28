@@ -47,32 +47,60 @@ export type ApnaFormBuilderProps<T extends FieldValues> = Omit<
   classNames?: ApnaFormBuilderClassNames
 }
 
-function renderLazyField<T extends FieldValues>(field: ApnaFormFieldConfig<T>) {
-  if (field.type === "editor") {
+function renderLazyField<T extends FieldValues>(
+  field: ApnaFormFieldConfig<T>,
+  values?: T
+) {
+  const anyField = field as Record<string, unknown>
+  const extraProps = (typeof field.props === "function" && values
+    ? field.props(values)
+    : (field.props ?? {})) as Record<string, unknown>
+
+  const options = (typeof field.options === "function" && values
+    ? field.options(values)
+    : (extraProps.options ?? anyField.options)) as unknown[] | undefined
+
+  const placeholder = (typeof field.placeholder === "function" && values
+    ? field.placeholder(values)
+    : (extraProps.placeholder ?? anyField.placeholder)) as string | undefined
+
+  const resolvedField = (values &&
+  (typeof field.props === "function" ||
+    typeof field.options === "function" ||
+    typeof field.placeholder === "function")
+    ? {
+        ...field,
+        props: extraProps,
+        options,
+        placeholder,
+      }
+    : field) as ApnaFormFieldConfig<T>
+
+  if (resolvedField.type === "editor") {
     return (
       <Suspense fallback={<ApnaFormBuilderFieldSkeleton type="editor" />}>
-        <LazyEditorField field={field as ApnaFormFieldConfig} />
+        <LazyEditorField field={resolvedField as ApnaFormFieldConfig} />
       </Suspense>
     )
   }
 
-  if (field.type === "media") {
+  if (resolvedField.type === "media") {
     return (
       <Suspense fallback={<ApnaFormBuilderFieldSkeleton type="media" />}>
-        <LazyMediaField field={field as ApnaFormFieldConfig} />
+        <LazyMediaField field={resolvedField as ApnaFormFieldConfig} />
       </Suspense>
     )
   }
 
-  if (field.type === "upload") {
+  if (resolvedField.type === "upload") {
     return (
       <Suspense fallback={<ApnaFormBuilderFieldSkeleton type="upload" />}>
-        <LazyUploadField field={field as ApnaFormFieldConfig} />
+        <LazyUploadField field={resolvedField as ApnaFormFieldConfig} />
       </Suspense>
     )
   }
 
-  return renderBuilderField(field)
+  return renderBuilderField(resolvedField, values)
 }
 
 function isBuilderFieldVisible<T extends FieldValues>(
@@ -91,8 +119,55 @@ function ApnaFormBuilderGrid<T extends FieldValues>({
   columns?: ApnaFormColumns
   classNames?: ApnaFormBuilderClassNames
 }) {
-  const { watch } = useFormContext<T>()
+  const { watch, setValue } = useFormContext<T>()
   const values = watch()
+
+  const prevValuesRef = React.useRef<T>(values)
+  const isInitialMount = React.useRef(true)
+
+  React.useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false
+      prevValuesRef.current = values
+      return
+    }
+
+    const prev = prevValuesRef.current
+    if (prev) {
+      for (const field of config) {
+        if (field.dependsOn) {
+          const deps = Array.isArray(field.dependsOn)
+            ? field.dependsOn
+            : [field.dependsOn]
+          const hasChanged = deps.some((dep) => {
+            const currentVal = values[dep as keyof T]
+            const prevVal = prev[dep as keyof T]
+            return currentVal !== prevVal
+          })
+          if (hasChanged) {
+            setValue(field.name as any, ("" as any), {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
+            if (field.onDependencyChange) {
+              field.onDependencyChange(values, prev)
+            }
+          }
+        } else if (field.resetWhen) {
+          if (field.resetWhen(values, prev)) {
+            setValue(field.name as any, ("" as any), {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
+            if (field.onDependencyChange) {
+              field.onDependencyChange(values, prev)
+            }
+          }
+        }
+      }
+    }
+    prevValuesRef.current = values
+  }, [config, values, setValue])
 
   const visibleConfig = useMemo(
     () => config.filter((field) => isBuilderFieldVisible(field, values)),
@@ -123,7 +198,7 @@ function ApnaFormBuilderGrid<T extends FieldValues>({
             className={cn(defaultClassNames.builderField, classNames?.field)}
             style={colSpanStyleVarsFromResolved(spanMap[fieldName])}
           >
-            {renderLazyField(field)}
+            {renderLazyField(field, values)}
           </div>
         )
       })}

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-09-24
+
+### Fixed
+- Added `align-self: start;` to `.apna-form-builder-field` in `form.css` to prevent form fields from stretching vertically when adjacent labels wrap.
+
 ## [0.1.1] - 2026-08-09
 
 ### Added

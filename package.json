@@ -1,6 +1,6 @@
 {
   "name": "@alsocoder/apna-form",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "React form layer with React Hook Form, Zod validation, and connected Apna field components.",
   "license": "MIT",
   "author": "Also Coder (https://alsocoder.com)",
@@ -92,8 +92,8 @@
     "@alsocoder/apna-date-picker": "^0.1.2",
     "@alsocoder/apna-editor": "^0.1.2",
     "@alsocoder/apna-input": "^0.1.3",
-    "@alsocoder/apna-select": "^0.2.3",
-    "@alsocoder/apna-upload": "^0.1.0",
+    "@alsocoder/apna-select": "^0.2.4",
+    "@alsocoder/apna-upload": "^0.1.1",
     "clsx": "^2.1.1"
   },
   "devDependencies": {
