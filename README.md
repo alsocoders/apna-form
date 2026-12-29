@@ -322,8 +322,3 @@ npm run build
 ## License
 
 MIT
-
-## Backup metadata
-
-- Local source path: `D:\Packages\ApnaForm`
-- GitHub repository: `alsocoders/apna-form`
